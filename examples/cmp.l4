@@ -1,0 +1,10 @@
+function Compare x:u y:u
+
+Begin |> 0:0
+0:u |> < x:u y:u |> c:u
+c:u |> << |> c1:u
+c1:u |> = x:u y:u |> c2:u
+c2:u |> XGT XEQ XLT
+
+XLT XEQ XGT |> cond:u
+0:0 cond:u |> End

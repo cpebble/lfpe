@@ -1,0 +1,19 @@
+
+function BadEnding x:u
+
+Begin |> 0:0 a:u
+0:b |> = 5:u x:u |> c:b
+c:b |> L1 L2
+
+L1 |> 0:0
+0:u |> + 0:u |> badv1:u
+0:0 badv1:u |> Exit1
+
+L2 |> 0:0
+0:u |> + 1:u |> badv2:u
+0:0 badv2:u |> Exit2
+
+Exit1 Exit2 |> c1:u out:u
+out:u |> - c1:u |> 0:u
+c1:u |> = a:u x:u |> 0:u
+0:0 a:u |> End

@@ -1,0 +1,5 @@
+load tests/programs/arithm.l4
+trace off
+print Mul2
+spec Mul2 x = 5
+spec Mul2 y = 3

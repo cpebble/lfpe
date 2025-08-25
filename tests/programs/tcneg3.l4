@@ -1,0 +1,15 @@
+
+function Simp a:u
+
+Begin |> 0:0
+0:u |> + a:u |> c:u
+0:0 |> L1 L2
+
+L1 |> 0:0
+0:0 1:u |> L3
+
+L2 |> 0:0
+0:0 c:u |> L4
+
+L3 L4 |> 0:0 d:u
+0:0 d:u |> End

@@ -1,0 +1,15 @@
+
+{- Tests parser -}
+function Fun1 {-Stresstests parser comments-}
+
+{- asdflk;jasdf -}
+Begin |> 0:0 n:u
+0:0 n:u |> End
+
+{- This will be commented out -}
+
+{- Also this -}
+function {- if you're into weird stuff, this works -} Fun2
+
+Begin |> 0:0 n:u
+0:0 n:u |> End

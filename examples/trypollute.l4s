@@ -1,0 +1,3 @@
+load tests/programs/trypollute.l4
+
+spec BadEnding nil = 0

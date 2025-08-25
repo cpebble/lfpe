@@ -1,0 +1,5 @@
+function Simp a:u
+
+Begin |> 0:0 b:b
+b:b |> + a:u |> 0:0
+0:0 |> End

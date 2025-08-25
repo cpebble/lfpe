@@ -1,0 +1,4 @@
+load tests/programs/three-pronged.l4
+
+spec Threeprong x = 5 y = 10
+spec Threeprong x = 10 y = 10

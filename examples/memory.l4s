@@ -1,0 +1,12 @@
+load examples/memory.l4
+|> call IncrementingMem 5:u |> mem:p
+
+printMem 0
+|> call SumArray mem:p 5:u |> sum:u
+
+print SumArray
+spec SumArray m=0 n=5
+spec SumArray n=5
+mem:p |> uncall IncrementingMem 5:u |>
+
+-- spec IncrementingMem n = 5

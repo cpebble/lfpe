@@ -1,0 +1,75 @@
+cabal-version: 1.12
+
+-- This file has been generated from package.yaml by hpack version 0.38.0.
+--
+-- see: https://github.com/sol/hpack
+
+name:           lfpe
+version:        0.0.0
+build-type:     Simple
+
+library
+  exposed-modules:
+      AST
+      Parser
+      Printer
+      TypeCheck
+      Predefs
+      Evaluator
+      PE.BindingTimeAnal
+      PE.PPSpec
+      PE.JumpElimination
+      PE.PostProcess
+      Util
+  other-modules:
+      Evaluator.Defs
+      Evaluator.EM
+      Evaluator.Helpers
+      Evaluator.Interp
+      Invert
+  hs-source-dirs:
+      src
+  build-depends:
+      base
+    , bytestring
+    , containers
+    , mtl
+    , parsec
+  default-language: Haskell2010
+
+executable lfpe
+  main-is: Main.hs
+  other-modules:
+      Readline
+  hs-source-dirs:
+      app
+  build-depends:
+      base
+    , bytestring
+    , containers
+    , lfpe
+    , mtl
+    , parsec
+  default-language: Haskell2010
+
+test-suite test
+  type: exitcode-stdio-1.0
+  main-is: Test.hs
+  other-modules:
+      TestInterp
+      TestParser
+      TestPE
+      TestTypeCheck
+      TestUtils
+  hs-source-dirs:
+      tests/
+  build-depends:
+      base
+    , bytestring
+    , containers
+    , lfpe
+    , mtl
+    , parsec
+    , tasty
+    , tasty-hunit
+  default-language: Haskell2010

@@ -1,0 +1,13 @@
+{- Tests typechecker won't end early -}
+
+function Fun1
+
+Begin |> 0:0 n:u
+0:0 n:u |> End
+
+
+
+function Fun2 a:u
+
+Begin |> 0:0 n:u
+0:0 n:u a:u |> End

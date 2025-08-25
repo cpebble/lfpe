@@ -1,0 +1,42 @@
+name: lfpe
+spec-version: 0.36.0
+dependencies:
+  - base
+  - parsec
+  - mtl
+  - bytestring
+  - containers
+
+
+tests:
+  test:
+    main: Test.hs
+    source-dirs: tests/
+    dependencies:
+      - tasty
+      - tasty-hunit
+      - lfpe
+
+library:
+  source-dirs: src
+  exposed-modules:
+    - AST
+    - Parser
+    - Printer
+    - TypeCheck
+    - Predefs
+    - Evaluator
+    # - Evaluator.Interp
+    # - Evaluator.Helpers
+    # - Evaluator.Defs
+    # - Evaluator.Evaluator
+    - PE.BindingTimeAnal
+    - PE.PPSpec
+    - PE.JumpElimination
+    - PE.PostProcess
+    - Util
+executable:
+  source-dirs: app
+  dependencies:
+    - lfpe
+  main: Main.hs

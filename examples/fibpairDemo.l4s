@@ -1,0 +1,9 @@
+-- Load example program in
+load examples/fibpair.l4
+call Fib2 [5] []
+5:u |> call Fib2 |> p1:u p2:u
+vtab
+-- move value out
+0:u |> + p2:u |> fifthfibnum:u
+p1:u p2:u |> uncall Fib2 |> 5:u
+vtab

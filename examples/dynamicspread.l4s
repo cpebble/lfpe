@@ -1,0 +1,4 @@
+load tests/programs/power.l4
+spec Power x = 6 p = 3
+spec Power2 x = 6 p = 3
+

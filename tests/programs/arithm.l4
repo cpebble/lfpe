@@ -1,0 +1,62 @@
+
+{- This ends up with an infinite loop on
+    accumulator.
+    Why is accumulator static? -}
+function Mul1 y:u
+
+Begin |> 0:0 x:u
+0:0 0:u x:u |> Mul
+
+Mul Recur |> c:b acc:u x1:u
+c:b |> = acc:u 0:u |> 1:b
+0:b |> = x1:u 0:u |> c1:b
+c1:b acc:u x1:u |> Loop Exit
+
+Loop |> 0:0 acc1:u x2:u
+acc1:u |> + y:u |> acc2:u
+x2:u |> - 1:u |> x3:u
+0:u acc2:u x3:u |> Recur
+
+Exit |> 0:0 result:u 0:u
+0:0 result:u |> End
+
+{- Function where y is used for mrIn -}
+function Mul2 x:u y:u
+
+Begin |> 0:0 
+0:u |> + y:u |> i1:u
+0:0 0:u i1:u |> Mul
+
+Mul Recur |> mrIn:b acc:u i:u
+mrIn:b |> = i:u y:u |> 1:b
+0:b |> = i:u 0:u |> mrOut:b
+mrOut:b acc:u i:u |> Loop Exit
+
+Loop |> 0:0 acc2:u i3:u
+acc2:u |> + x:u |> acc3:u
+i3:u |> - 1:u |> i4:u
+0:0 acc3:u i4:u |> Recur
+
+Exit |> 0:0 result:u 0:u
+0:0 result:u |> End
+
+{- Function where accumulator is used for MrIn(TODO: not working ) -}
+function Mul3 x:u y:u
+
+Begin |> 0:0 
+0:u |> + y:u |> i1:u
+0:0 0:u i1:u |> Mul
+
+Mul Recur |> mrIn:b acc:u i:u
+mrIn:b |> = acc:u 0:u |> 1:b
+0:b |> = i:u 0:u |> mrOut:b
+mrOut:b acc:u i:u |> Loop Exit
+
+Loop |> 0:0 acc2:u i3:u
+acc2:u |> + x:u |> acc3:u
+i3:u |> - 1:u |> i4:u
+0:0 acc3:u i4:u |> Recur
+
+Exit |> 0:0 result:u 0:u
+0:0 result:u |> End
+

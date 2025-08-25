@@ -1,0 +1,5 @@
+function Add a:u
+
+Begin |> 0:0 b:u
+b:u |> + a:u |> c:u
+0:0 c:u |> End

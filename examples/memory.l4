@@ -1,0 +1,38 @@
+
+function IncrementingMem n:u
+
+Begin |> 0:0
+0:u |> + n:u |> n1:u
+n1:u |> alloc |> mem:p
+0:0 0:u |> Loop
+
+Loop Recur |> inselect:b i2:u
+inselect:b |> = i2:u 0:u |> 1:u
+0:u |> + i2:u |> tmp:u
+tmp:u |> mswap mem:p i2:u |> 0:u
+i2:u |> + 1:u |> i3:u
+0:u |> = i3:u n:u |> outselect:u
+outselect:u i3:u |> Recur Exit
+
+Exit |> 0:0 i4:u
+i4:u |> - n:u |> 0:u
+0:0 mem:p |> End
+
+
+function SumArray m:p n:u
+
+Begin |> 0:0
+0:0 0:u 0:u |> Loop
+
+Loop Recur |> inselect:b i2:u sum:u
+inselect:b |> = i2:u 0:u |> 1:u
+0:u |> mswap m:p i2:u |> tmp:u
+sum:u |> + tmp:u |> sum2:u
+tmp:u |> mswap m:p i2:u |> 0:u
+i2:u |> + 1:u |> i3:u
+0:u |> = i3:u n:u |> outselect:u
+outselect:u i3:u sum2:u |> Recur Exit
+
+Exit |> 0:0 i4:u sum3:u
+i4:u |> - n:u |> 0:u
+0:0 sum3:u |> End

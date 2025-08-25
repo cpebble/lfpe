@@ -1,0 +1,15 @@
+
+function Itob a:u
+Begin |> 0:0
+1:b |> = 0:u a:u |> c:b
+c:b |> False True
+
+False True |> c1:b
+c1:b |> End
+
+function Btoi
+Begin |> 0:0 a:b
+a:b |> False True
+
+False True |> b:u
+0:0 b:u |> End

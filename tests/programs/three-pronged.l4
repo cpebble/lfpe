@@ -1,0 +1,66 @@
+{- TODO: Should be able to use ints for comparison -}
+
+function Threeprong x:u y:u
+
+{-
+what if compare -> shift -> compare
+x lt y: 2
+0 ^ (x < y) = 1; shl = 2
+2 ^ (x = y) = 2
+x eq y: 1
+0 ^ (x < y) = 0; shl = 0
+0 ^ (x = y) = 1
+x gt y: 0
+0 ^ (x < y) = 0; shl = 0
+0 ^ (x = y) = 0
+-}
+Begin |> 0:0 a:u
+0:u |> < x:u y:u |> c:u
+c:u |> << |> c1:u
+c1:u |> = x:u y:u |> c2:u
+c2:u a:u |> XGT XEQ XLT
+
+XGT |> 0:0 bgt:u
+bgt:u |> + 1:u |> bgt1:u
+0:0 bgt1:u |> GTEnd
+
+XEQ |> 0:0 beq:u
+beq:u |> + x:u |> beq1:u
+0:0 beq1:u |> EQEnd
+
+XLT |> 0:0 blt:u
+blt:u |> + 3:u |> blt1:u
+0:0 blt1:u |> LTEnd
+
+GTEnd EQEnd LTEnd |> cond:u result:u
+cond:u |> = x:u y:u |> cinv:u
+cinv:u |> >> |> cinv1:u
+cinv1:u |> < x:u y:u |> 0:u
+0:0 result:u |> End
+
+{- TODO: same as above, but with the split path being dynamic
+to get all three paths to be specialized, and three exit paths being made -}
+function ThreeprongDyn x:u y:u
+
+Begin |> 0:0 a:u
+0:u |> < x:u y:u |> c:u
+c:u |> << |> c1:u
+c1:u |> = x:u y:u |> c2:u
+a:u c2:u |> XGT XEQ XLT
+
+XGT |> 0:0 bgt:u
+bgt:u |> + 1:u |> bgt1:u
+0:0 bgt1:u |> GTEnd
+
+XEQ |> 0:0 beq:u
+beq:u |> + x:u |> beq1:u
+0:0 beq1:u |> EQEnd
+
+XLT |> 0:0 blt:u
+blt:u |> + 3:u |> blt1:u
+0:0 blt1:u |> LTEnd
+
+GTEnd EQEnd LTEnd |> cond:u result:u
+
+0:0 cond:u result:u |> End
+

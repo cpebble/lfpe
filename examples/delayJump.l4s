@@ -1,0 +1,4 @@
+load tests/programs/delayJump.l4
+
+spec DelayJump x = 5
+call SpecDelayJump [] [10]

@@ -1,0 +1,12 @@
+
+function DelayJump x:u y:u
+
+Begin |> 0:0
+0:b |> < x:u 10:u |> c:u
+c:u 5:u |> Lab1 DelayedLab2
+
+DelayedLab2 |> 0:0 n:u
+0:0 n:u |> Lab2
+
+Lab1 Lab2 |> b:u r:u
+0:0 b:u r:u |> End

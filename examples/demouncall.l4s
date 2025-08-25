@@ -1,0 +1,11 @@
+load examples/fibpair.l4
+call Fib [1]  []
+call Fib [2]  []
+call Fib [3]  []
+call Fib [4]  []
+call Fib [5]  []
+call Fib [6]  []
+call Fib [7]  []
+call Fib [8]  []
+call Fib [9]  []
+call Fib [10] []

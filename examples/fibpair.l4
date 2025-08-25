@@ -1,0 +1,26 @@
+function Fib2
+
+Begin |> 0:0 n:u
+0:0 0:u 1:u n:u |> Fib2
+
+Fib2 L1 |> c:b x:u y:u m:u
+c:b |> = 0:u x:u |> 1:b
+0:b |> < 0:u m:u |> c1:b
+c1:b x:u y:u m:u |> L3 L2
+
+L2 |> 0:0 x1:u y1:u m1:u
+m1:u |> - 1:u |> m2:u
+x1:u |> + y1:u |> y2:u
+0:0 y1:u y2:u m2:u |> L1
+
+L3 |> 0:0 a:u b:u 0:u
+0:0 a:u b:u |> End
+
+
+function Fib 
+
+Begin |> 0:0 n:u
+n:u |> call Fib2 |> f1:u f2:u
+0:u |> + f2:u |> fib:u
+f1:u f2:u |> uncall Fib2 |> n2:u
+0:0 n2:u fib:u |> End

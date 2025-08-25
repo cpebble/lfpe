@@ -1,0 +1,56 @@
+function Power x:u p:u
+
+Begin |> 0:0
+0:u |> + p:u |> pcons:u
+0:0 pcons:u 1:u |> Power
+
+Power Recur |> c:b p1:u y:u
+c:b |> < y:u 2:u |> 1:b
+0:b |> = 0:u p1:u |> c1:b
+c1:b p1:u y:u |> Loop Exit
+
+Exit |> 0:0 0:u xp:u
+0:0 xp:u |> End
+
+Loop |> 0:0 p2:u y1:u
+p2:u |> - 1:u |> p3:u
+y1:u |> call Mul x:u |> y2:u
+0:0 p3:u y2:u |> Recur
+
+function Power2 x:u p:u
+
+Begin |> 0:0
+0:u |> + p:u |> pcons:u
+0:0 pcons:u 1:u |> Power
+
+Power Recur |> c:b p1:u y:u
+c:b |> < p1:u p:u |> 0:b
+0:b |> = 0:u p1:u |> c1:b
+c1:b p1:u y:u |> Loop Exit
+
+Exit |> 0:0 0:u xp:u
+0:0 xp:u |> End
+
+Loop |> 0:0 p2:u y1:u
+p2:u |> - 1:u |> p3:u
+y1:u |> call Mul x:u |> y2:u
+0:0 p3:u y2:u |> Recur
+
+
+function Mul y:u
+
+Begin |> 0:0 x:u
+0:0 0:u x:u |> Mul
+
+Mul Recur |> c:b acc:u x1:u
+c:b |> = acc:u 0:u |> 1:b
+0:b |> = x1:u 0:u |> c1:b
+c1:b acc:u x1:u |> Loop Exit
+
+Loop |> 0:0 acc1:u x2:u
+acc1:u |> + y:u |> acc2:u
+x2:u |> - 1:u |> x3:u
+0:u acc2:u x3:u |> Recur
+
+Exit |> 0:0 result:u 0:u
+0:0 result:u |> End

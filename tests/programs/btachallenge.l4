@@ -1,0 +1,25 @@
+{- Not that big a challenge, but i need something that requires n > 1 runs to
+calculate division -}
+
+function Arbitrary x:u y:u
+
+Begin |> 0:0 z:u
+0:0 0:u |> Mid Loop1
+
+
+Mid |> 0:u a:u
+0:u a:u |> Loop2
+
+{- n is static when called from Begin
+   but dynamic when called from Mid(if y isn't dynamic)
+   Note the program loops indefinitely and isn't supposed to run-}
+Loop1 Loop2 |> c:b n:u
+c:b |> = n:u 0:u |> 1:b
+0:u y:u |> Mid Exit
+
+
+Exit |> 0:u k:u
+0:u z:u k:u |> End
+
+
+
