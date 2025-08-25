@@ -228,6 +228,23 @@ handleCmd prefix cmd
         s
           { specOpts = ((specOpts s) {PP._debugtrace = newOpt})
           }
+  | prefix == "set" = do
+      let optStr = (takeWhile (/= ' ') cmd)
+      option <- case readOptName (optStr) of
+        Just opt -> return opt
+        Nothing -> throwError . ParseErr $ printf "Option \"%s\" not recognized" optStr
+      let valStr = takeWhile (/= ' ') . drop 1 . dropWhile (/= ' ') $ cmd
+      newVal <- case valStr of
+        "on" -> return True
+        "off" -> return False
+        _ -> throwError $ ParseErr "usage: set [option] [on/off]"
+      s <- get
+      sOpts <- gets specOpts
+      let sOpts_ = changeOpt optStr sOpts newVal
+      put $
+        s {
+            specOpts = sOpts_
+        }
   | prefix == "printMem" = do
     let pointer = (read :: String -> Int) cmd
     size <- liftE $ EV.memlength pointer
@@ -256,6 +273,21 @@ handleCmd prefix cmd
       let ap = args_produced instr
       results <- liftE $ mapM EV.getTVal ap
       liftIO . printf "$ %s\n" . show $ results
+
+readOptName "debugtrace" = Just PP._debugtrace
+readOptName "specBothWays" = Just PP._specBothWays
+readOptName "divMultiPass" = Just PP._divMultiPass
+readOptName "allowInvalidJumps" = Just PP._allowInvalidJumps
+readOptName "doJumpElim" = Just PP._doJumpElim
+readOptName "doNameCleanup" = Just PP._doNameCleanup
+readOptName _ = Nothing
+
+changeOpt "debugtrace" sopts newVal = sopts { PP._debugtrace = newVal }
+changeOpt "specBothWays" sopts newVal = sopts { PP._specBothWays = newVal }
+changeOpt "divMultiPass" sopts newVal = sopts { PP._divMultiPass = newVal }
+changeOpt "allowInvalidJumps" sopts newVal = sopts { PP._allowInvalidJumps = newVal }
+changeOpt "doJumpElim" sopts newVal = sopts { PP._doJumpElim = newVal }
+changeOpt "doNameCleanup" sopts newVal = sopts { PP._doNameCleanup = newVal }
 
 -- | Format: call fname consumedargs readargs
 parseCallCmd :: String -> Repl_T (String, [EV.ProgType], [EV.ProgType])

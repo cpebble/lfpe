@@ -72,3 +72,51 @@ acc3_2:u |> + 0:u |> result:u
 0:0 result:u |> End
 ```
 
+There are several different settings defined:
+
+```haskell
+data SpecOptions = SPOpts
+  { -- \| Whether to output debug information
+    _debugtrace :: Bool,
+    -- \| Whether to run `inv . spec . inv . spec $ f`
+    _specBothWays :: Bool,
+    -- \| Whether to let inversion affect divisions
+    _divMultiPass :: Bool,
+    -- \| Allow invalid jumps to exist
+    _allowInvalidJumps :: Bool,
+    -- \| To avoid uncaught loops
+    _maxNewVals :: Int,
+    -- \| Whether to run JumpElimination
+    _doJumpElim :: Bool,
+    -- \| Whether to run Name Cleanup
+    _doNameCleanup :: Bool
+  }
+```
+These can be changed on the fly using `set` for easy comparison/debugging:  
+Note: The options are the same as above, without underscore
+```
+>>> set doJumpElim off
+>>> spec Mul2 y = 3
+function SpecMul2 x:u
+
+Begin |> 0:0
+0:0 0:u 3:u |> Mul
+
+Mul |> 0:b acc:u 3:u
+0:b acc:u 3:u |> Loop
+
+Loop |> 0:0 acc2:u 3:u
+acc2:u |> + x:u |> acc3:u
+0:0 acc3:u 2:u |> Recur
+
+Recur |> 0:b acc_1:u 2:u
+0:b acc_1:u 2:u |> Loop_1
+
+... {- More jumping -}
+
+Recur_2 |> 0:b acc_3:u 0:u
+0:b acc_3:u 0:u |> Exit
+
+Exit |> 0:0 result:u 0:u
+0:0 result:u |> End
+```

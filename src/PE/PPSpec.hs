@@ -31,7 +31,11 @@ data SpecOptions = SPOpts
     -- \| Allow invalid jumps to exist
     _allowInvalidJumps :: Bool,
     -- \| To avoid uncaught loops
-    _maxNewVals :: Int
+    _maxNewVals :: Int,
+    -- \| Whether to run JumpElimination
+    _doJumpElim :: Bool,
+    -- \| Whether to run Name Cleanup
+    _doNameCleanup :: Bool
   }
   deriving (Show)
 
@@ -41,7 +45,9 @@ defaultSpecOpts =
       _specBothWays = False,
       _divMultiPass = True,
       _allowInvalidJumps = True,
-      _maxNewVals = 40
+      _maxNewVals = 400,
+      _doJumpElim = True,
+      _doNameCleanup = True
     }
 
 getOpt :: (SpecOptions -> a) -> PPEval a
@@ -505,11 +511,21 @@ specFun fname store = do
   let speccedFun = ("Spec" ++ fname, newFnArgsFiltered, finalBlocks)
   pprintTrace "specFun: New Function" speccedFun
   -- PostProcess and cleanup
-  jumpelimBlocks <- handleEither PostProcessError $ JE.runJumpElimination finalBlocks
+  jumpelimBlocks <- runJumpElim finalBlocks
   pptrace "Done jump elimination"
-  let cleanFun = PostProcess.cleanupNames ("Spec" ++ fname, newFnArgsFiltered, finalBlocks)
-  return cleanFun
+  runCleanup ("Spec" ++ fname, newFnArgsFiltered, jumpelimBlocks)
   where
+    runJumpElim blocks = do
+      pred <- getOpt _doJumpElim
+      pptrace $ printf "JumpElim setting: %s" (show pred)
+      if pred
+       then handleEither PostProcessError $ JE.runJumpElimination blocks
+       else return blocks
+    runCleanup fun = do
+      pred <- getOpt _doNameCleanup
+      if pred
+       then return $ PostProcess.cleanupNames fun
+       else return fun
     makeBeginArgs =
       mapM
         ( \(lval, _) -> case lval of
